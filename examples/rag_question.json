@@ -1,0 +1,13 @@
+{
+  "question": "How long did the intervention last, and how many participants were enrolled?",
+  "evidence": [
+    {
+      "id": "protocol-duration",
+      "text": "The intervention period lasted 8 weeks. Participants completed one check-in each week."
+    },
+    {
+      "id": "protocol-sample",
+      "text": "The study enrolled 180 participants."
+    }
+  ]
+}
