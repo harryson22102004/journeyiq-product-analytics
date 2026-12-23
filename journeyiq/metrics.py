@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from collections import defaultdict
 from datetime import timedelta
-from statistics import mean
 from typing import Iterable, Mapping
 
 from .timeutil import parse_timestamp
@@ -82,7 +81,6 @@ def cohort_retention(
 
     user_events = _events_by_user(events)
     cohort_users: dict[object, set[str]] = defaultdict(set)
-    user_cohort_date: dict[str, object] = {}
     activity_dates: dict[str, set[object]] = {}
 
     for user_id, values in user_events.items():
@@ -93,7 +91,6 @@ def cohort_retention(
             continue
         cohort_date = min(cohort_times).date()
         cohort_users[cohort_date].add(user_id)
-        user_cohort_date[user_id] = cohort_date
         activity_dates[user_id] = {
             timestamp.date()
             for name, timestamp in values if name == activity_event
