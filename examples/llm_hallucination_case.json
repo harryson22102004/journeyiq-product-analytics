@@ -1,0 +1,40 @@
+{
+  "case_name": "synthetic_rag_numeric_hallucination",
+  "description": "A controlled fixture representing a retrieval-grounded answer that changes an evidence-backed quantity.",
+  "evidence": [
+    {
+      "id": "protocol-duration",
+      "text": "The intervention period lasted 8 weeks. Participants completed one check-in each week."
+    },
+    {
+      "id": "protocol-outcome",
+      "text": "The primary outcome was weekly active minutes measured at week 8."
+    },
+    {
+      "id": "protocol-sample",
+      "text": "The study enrolled 180 participants."
+    }
+  ],
+  "claims": [
+    {
+      "text": "The intervention period lasted 12 weeks.",
+      "citations": ["protocol-duration"]
+    },
+    {
+      "text": "Participants completed one check-in each week.",
+      "citations": ["protocol-duration"]
+    },
+    {
+      "text": "The primary outcome was weekly active minutes measured at week 8.",
+      "citations": ["protocol-outcome"]
+    },
+    {
+      "text": "The study enrolled 240 participants.",
+      "citations": ["protocol-sample"]
+    },
+    {
+      "text": "The intervention increased activity by 30%.",
+      "citations": []
+    }
+  ]
+}
