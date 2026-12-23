@@ -6,7 +6,7 @@ A funnel chart is only as trustworthy as the events behind it. Mobile clients re
 
 JourneyIQ starts with those details. It generates a GA4-shaped event stream with a few controlled instrumentation defects, audits and cleans the stream, reconstructs sessions, and calculates ordered funnel and cohort-retention metrics. Every output can be reproduced from a seed.
 
-The current release is deliberately focused on the analytics layer. It does not connect to a live product or collect personal data.
+The project focuses on reproducible product analytics and includes an optional, model-agnostic layer for checking claim-level LLM output against cited evidence. It does not connect to a live product or collect personal data.
 
 ## Run it
 
@@ -42,6 +42,25 @@ streamlit run dashboard.py
 - Ordered, unique-user funnel calculations.
 - Cohort retention at exact day offsets (D1, D7 and D30 by default).
 - Channel-level activation summaries and DuckDB SQL for further exploration.
+- Claim-level LLM response checks for missing citations, unknown evidence IDs, numeric conflicts and low lexical overlap.
+
+## LLM output grounding checks
+
+JourneyIQ includes a deterministic first-pass evaluator for structured RAG answers. It checks whether claims cite known evidence, flags quantity mismatches such as `12 weeks` versus a source stating `8 weeks`, and emits a JSON report for human review. A local Ollama adapter can generate claim-level answers for a question and pass them through the evaluator. The evaluator is heuristic, not a semantic truth engine; the bundled failure case is synthetic and no model call is made by the test suite.
+
+Run the controlled evaluation fixture:
+
+```bash
+python -m journeyiq.llm_eval examples/llm_hallucination_case.json
+```
+
+Run an optional local Ollama demo after starting Ollama and pulling a model:
+
+```bash
+python -m journeyiq.ollama_demo examples/rag_question.json --model qwen2.5:3b
+```
+
+See [LLM output evaluation](docs/llm-output-evaluation.md) for the input contract and limitations.
 
 ## Metric definitions
 
@@ -71,6 +90,8 @@ journeyiq/
   metrics.py     ordered funnels, retention and channel metrics
   pipeline.py    orchestration and CSV/JSON outputs
   warehouse.py   optional DuckDB loader
+  llm_eval.py    deterministic claim and citation checks
+  ollama_demo.py optional local Ollama generation adapter
 sql/
   product_metrics.sql
 docs/
@@ -80,6 +101,8 @@ tests/
   test_sessions.py
   test_metrics.py
   test_pipeline.py
+  test_llm_eval.py
+  test_ollama_demo.py
 ```
 
 ## References
