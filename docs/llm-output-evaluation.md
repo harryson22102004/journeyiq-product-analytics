@@ -29,7 +29,7 @@ python -m journeyiq.llm_eval examples/llm_hallucination_case.json --output artif
 Run tests:
 
 ```bash
-python -m unittest tests.test_llm_eval -v
+python -m unittest discover -s tests -p "test_llm_eval.py" -v
 ```
 
 ## Controlled failure case
